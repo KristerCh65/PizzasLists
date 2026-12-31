@@ -1,0 +1,111 @@
+:root {
+  --papel: #ffffff;
+  --tinta: #1d2a22;
+  --suave: #5b6a61;
+  --linea: #c3cdc6;
+  --albahaca: #1f6b3f;
+  --tomate: #b3261e;
+  --fondo-campo: #f3f6f4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #141b17;
+    --tinta: #edf2ee;
+    --suave: #a3b1a8;
+    --linea: #45534a;
+    --albahaca: #7ccf9b;
+    --tomate: #ff8f85;
+    --fondo-campo: #1e2822;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Mantel de cuadros en el borde de la carta */
+.mantel {
+  height: 32px;
+  background:
+    linear-gradient(90deg, #b3261e 50%, transparent 50%) 0 0 / 32px 32px,
+    linear-gradient(#b3261e 50%, transparent 50%) 0 0 / 32px 32px,
+    #fff;
+  background-blend-mode: multiply;
+  opacity: .9;
+}
+
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+
+h1, h2, .nombre, .precio { font-family: Rockwell, "Roboto Slab", "Bookman Old Style", Georgia, serif; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; text-wrap: balance; }
+h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; overflow-wrap: anywhere; }
+#modo { margin: .4rem 0 0; color: var(--suave); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin: 2rem 0 1rem; }
+.buscar { flex: 1 1 15rem; }
+
+label { display: grid; gap: .3rem; font-weight: 600; }
+.check { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 400; cursor: pointer; }
+.check input { width: 1.15rem; height: 1.15rem; accent-color: var(--albahaca); }
+
+input:not([type=checkbox]), textarea {
+  width: 100%; padding: .6rem .75rem; min-height: 44px;
+  border: 1px solid var(--suave); border-radius: 4px;
+  background: var(--fondo-campo); color: inherit; font: inherit; font-weight: 400;
+}
+textarea { resize: vertical; }
+[aria-invalid=true] { border-color: var(--tomate) !important; }
+
+button {
+  min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--suave); border-radius: 4px;
+  background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--fondo-campo); }
+button.principal { background: var(--albahaca); border-color: var(--albahaca); color: var(--papel); }
+button.peligro { background: var(--tomate); border-color: var(--tomate); color: var(--papel); }
+button.principal:hover, button.peligro:hover { filter: brightness(1.12); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid var(--albahaca); outline-offset: 2px; }
+
+#lista { list-style: none; margin: 0; padding: 0; }
+#lista li { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+
+/* Nombre, puntos y precio, como en una carta impresa */
+.renglon { display: flex; align-items: baseline; gap: .6rem; }
+.nombre { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; min-width: 0; }
+.puntos { flex: 1 1 1.5rem; min-width: 1.5rem; border-bottom: 2px dotted var(--linea); }
+.precio { font-size: 1.2rem; font-weight: 700; color: var(--tomate); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ingredientes { margin: .2rem 0 0; color: var(--suave); overflow-wrap: anywhere; }
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-top: .25rem; }
+.sin-gluten { color: var(--albahaca); font-weight: 600; margin-right: auto; }
+.botones { display: flex; gap: .25rem; margin-left: auto; }
+.botones button { border-color: transparent; padding-inline: .75rem; }
+
+#aviso { margin: 0; color: var(--suave); }
+#aviso:not(:empty) { padding: 1rem 0; }
+.error { color: var(--tomate); font-weight: 400; }
+.error:empty { display: none; }
+
+dialog {
+  width: min(30rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-top: 8px solid var(--tomate); border-radius: 4px;
+  background: var(--papel); color: inherit; box-shadow: 0 12px 40px rgb(0 0 0 / .35);
+}
+dialog::backdrop { background: rgb(10 18 13 / .6); }
+dialog p { margin: .75rem 0 0; }
+form { display: grid; gap: 1rem; }
+form p { margin: 0; }
+.acciones { display: flex; justify-content: flex-end; gap: .75rem; margin-top: .5rem; }
+dialog > .acciones { margin-top: 1.5rem; }
+
+footer { margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+a { color: var(--albahaca); }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta de pizzas</title>
+  <meta name="description" content="Carta de pizzas: agregá, editá y borrá pizzas. API en ASP.NET Core con SQLite.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 7Q16 1 29 7L16 31Z' fill='%23f2b632'/><path d='M3 7Q16 1 29 7l-2 4Q16 6 5 11Z' fill='%23b3261e'/><circle cx='13' cy='14' r='2.5' fill='%23b3261e'/><circle cx='18' cy='19' r='2.5' fill='%23b3261e'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mantel" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div>
+        <h1>Carta de pizzas</h1>
+        <p id="modo"></p>
+      </div>
+      <button id="nueva" class="principal" type="button">Agregar pizza</button>
+    </header>
+
+    <div class="filtros">
+      <label class="buscar">
+        <span>Buscar</span>
+        <input id="buscar" type="search" placeholder="Nombre o ingrediente" autocomplete="off">
+      </label>
+      <label class="check"><input id="solo-sin-gluten" type="checkbox"> Solo sin gluten</label>
+    </div>
+
+    <p id="aviso" role="status" aria-live="polite"></p>
+    <ul id="lista"></ul>
+
+    <footer>
+      <a href="https://github.com/KristerCh65/PizzasLists">Ver el código en GitHub</a>
+    </footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-titulo">
+    <form id="formulario" novalidate>
+      <h2 id="editor-titulo"></h2>
+      <label>Nombre
+        <input name="name" maxlength="60" aria-describedby="error-name">
+        <span class="error" id="error-name"></span>
+      </label>
+      <label>Ingredientes
+        <textarea name="ingredients" rows="3" maxlength="200" aria-describedby="error-ingredients"></textarea>
+        <span class="error" id="error-ingredients"></span>
+      </label>
+      <label>Precio en lempiras
+        <input name="price" type="number" min="1" max="9999.99" step="0.01" inputmode="decimal" aria-describedby="error-price">
+        <span class="error" id="error-price"></span>
+      </label>
+      <label class="check"><input name="isGlutenFree" type="checkbox"> Sin gluten</label>
+      <p class="error" id="error-general" role="alert"></p>
+      <div class="acciones">
+        <button type="button" data-cerrar>Cancelar</button>
+        <button type="submit" class="principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="borrar" aria-labelledby="borrar-titulo">
+    <h2 id="borrar-titulo"></h2>
+    <p>No se puede deshacer.</p>
+    <p class="error" id="error-borrar" role="alert"></p>
+    <div class="acciones">
+      <button type="button" data-cerrar>Cancelar</button>
+      <button type="button" id="confirmar-borrar" class="peligro">Borrar</button>
+    </div>
+  </dialog>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

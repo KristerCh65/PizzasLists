@@ -1,45 +1,55 @@
+using Microsoft.EntityFrameworkCore;
+using PizzasWebApi.Data;
 using PizzasWebApi.Models;
 
 namespace PizzasWebApi.Services;
 
-public static class PizzaService
+public class PizzaService : IPizzaService
 {
-    static List<Pizza> Pizzas { get; }
-    static int nextId = 3;
-    static PizzaService()
+    private readonly PizzaContext _context;
+
+    public PizzaService(PizzaContext context)
     {
-        Pizzas = new List<Pizza>
-        {
-            new Pizza { Id = 1, Name = "Classic Italian", IsGlutenFree = false },
-            new Pizza { Id = 2, Name = "Veggie", IsGlutenFree = true }
-        };
+        _context = context;
     }
 
-    public static List<Pizza> GetAll() => Pizzas;
+    public Task<List<Pizza>> GetAllAsync() =>
+        _context.Pizzas.AsNoTracking().OrderBy(p => p.Id).ToListAsync();
 
-    public static Pizza? Get(int id) => Pizzas.FirstOrDefault(p => p.Id == id);
+    public Task<Pizza?> GetAsync(int id) =>
+        _context.Pizzas.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id);
 
-    public static void Add(Pizza pizza)
+    public async Task AddAsync(Pizza pizza)
     {
-        pizza.Id = nextId++;
-        Pizzas.Add(pizza);
+        // El id lo asigna la base de datos
+        pizza.Id = 0;
+        pizza.Price = Math.Round(pizza.Price, 2);
+        _context.Pizzas.Add(pizza);
+        await _context.SaveChangesAsync();
     }
 
-    public static void Delete(int id)
+    public async Task<bool> UpdateAsync(Pizza pizza)
     {
-        var pizza = Get(id);
-        if(pizza is null)
-            return;
+        var existing = await _context.Pizzas.FindAsync(pizza.Id);
+        if (existing is null)
+            return false;
 
-        Pizzas.Remove(pizza);
+        existing.Name = pizza.Name;
+        existing.Ingredients = pizza.Ingredients;
+        existing.Price = Math.Round(pizza.Price, 2);
+        existing.IsGlutenFree = pizza.IsGlutenFree;
+        await _context.SaveChangesAsync();
+        return true;
     }
 
-    public static void Update(Pizza pizza)
+    public async Task<bool> DeleteAsync(int id)
     {
-        var index = Pizzas.FindIndex(p => p.Id == pizza.Id);
-        if(index == -1)
-            return;
+        var pizza = await _context.Pizzas.FindAsync(id);
+        if (pizza is null)
+            return false;
 
-        Pizzas[index] = pizza;
+        _context.Pizzas.Remove(pizza);
+        await _context.SaveChangesAsync();
+        return true;
     }
 }
